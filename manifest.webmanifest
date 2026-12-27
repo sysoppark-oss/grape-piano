@@ -1,0 +1,22 @@
+{
+  "name": "포도알 피아노 — 듣고 누르며 배우는 코드 피아노",
+  "short_name": "포도알 피아노",
+  "description": "건반을 누르면 코드 이름이 보이고, 선생님이 말로 이끄는 강의와 귀 훈련으로 피아노 코드를 배우는 한국어 학습 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3f1d59",
+  "theme_color": "#3f1d59",
+  "categories": ["education", "music"],
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

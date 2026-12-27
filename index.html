@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포도알 피아노 — 듣고 누르며 배우는 코드 피아노</title>
+<meta name="description" content="건반을 누르면 코드 이름이 보이고, 선생님이 말로 이끄는 강의와 귀 훈련으로 피아노 코드를 배우는 한국어 학습 앱. 아는 곡의 코드를 저장해 두고 조를 바꿔 가며 양손 반주를 듣고, 멜로디와 코드로 여덟 마디 곡을 직접 씁니다. 휴대폰을 눕히면 건반이 넓어지고, 한 번 열면 오프라인에서도 배울 수 있어요.">
+<meta name="claude:search" content="피아노 코드를 소리로 배우는 한국어 학습 앱. 건반을 눌러 코드를 만들고, 누른 건반에서 코드 이름을 찾고, 선생님이 말로 이끄는 강의와 귀 훈련으로 연습하며, 아는 곡의 코드를 저장해 두고 조를 바꿔 가며 양손 반주를 듣고, 멜로디와 코드로 여덟 마디 곡을 직접 쓴다. 휴대폰을 눕히면 건반이 넓어진다. 짙은 포도색 화면에 건반이 크게 있고 맞힐 때마다 포도알이 채워진다. 피아노 코드 앱, 코드 사전, 조옮김 도구, piano chord trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3f1d59">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="포도알 피아노">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="포도알 피아노">
+<meta property="og:title" content="포도알 피아노 — 듣고 누르며 배우는 코드 피아노">
+<meta property="og:description" content="건반을 누르면 코드 이름이 보이고, 선생님이 말로 이끌어요. 듣고 누르며 배우는 피아노 코드 공부, 한 번 열면 오프라인에서도 이어져요.">
+<meta property="og:url" content="https://sysoppark-oss.github.io/grape-piano/">
+<meta property="og:image" content="https://sysoppark-oss.github.io/grape-piano/icons/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="포도알 피아노 — 듣고 누르며 배우는 코드 피아노">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="포도알 피아노 — 듣고 누르며 배우는 코드 피아노">
+<meta name="twitter:image" content="https://sysoppark-oss.github.io/grape-piano/icons/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jua&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <h1>포도알 피아노</h1>
+  <button id="bunches" class="quiet" type="button" aria-label="모은 포도 보기"></button>
+  <span id="tts" hidden></span>
+  <button id="turn" class="quiet" type="button" aria-label="건반을 가로로 넓게 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="11" rx="2"/><path d="M8 5.500C10 3.5 14 3.5 16 5.500M16 2.500v3h-3"/></svg></button>
+  <button id="backup" class="quiet" type="button" aria-label="진도와 내 곡 백업" title="진도와 내 곡 백업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
+  <claude-share></claude-share>
+</header>
+
+<main>
+  <section id="stage" aria-label="건반">
+    <div id="head">
+      <div id="title"><h2 id="big">C</h2><p id="sub">메이저</p></div>
+      <div id="acts"></div>
+      <div id="tools"><button id="menu" class="round" type="button" aria-expanded="false" aria-controls="pane">고르기</button><button id="unturn" class="round" type="button">세로로</button></div>
+    </div>
+    <div class="kb">
+      <button id="kl" type="button" aria-label="낮은 쪽으로">‹</button>
+      <div id="mini" aria-hidden="true"></div>
+      <button id="kr" type="button" aria-label="높은 쪽으로">›</button>
+    </div>
+    <div id="keys" role="group" aria-label="피아노 건반. 화살표로 옮기고 스페이스로 칩니다"></div>
+    <div id="cap" role="status"></div>
+    <div id="strip"></div>
+  </section>
+  <section id="pane" tabindex="-1" aria-label="설정과 내용"></section>
+</main>
+
+<nav id="nav" aria-label="화면">
+  <a href="#chord"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9.3 4v16M14.7 4v16"/><path d="M7.6 4h3.4v9H7.600zM13 4h3.400v9H13z" class="f"/></svg>코드</a>
+  <a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.7-5-2-8-1.500v13c3-.5 6-.2 8 1.5 2-1.7 5-2 8-1.500v-13C17 4 14 4.3 12 6zM12 6v13"/></svg>배우기</a>
+  <a href="#practice"><svg viewBox="0 0 24 24"><path d="M12 7V3M12 4c2-1 4-1 5 0"/><g class="f"><circle cx="8" cy="10" r="2.6"/><circle cx="13.5" cy="10" r="2.6"/><circle cx="10.7" cy="14.7" r="2.6"/><circle cx="16.2" cy="14.7" r="2.6"/><circle cx="13.4" cy="19.3" r="2.6"/></g></svg>연습</a>
+  <a href="#play"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><g class="f"><ellipse cx="6.5" cy="18" rx="2.8" ry="2.3"/><ellipse cx="16.5" cy="16" rx="2.8" ry="2.3"/></g></svg>반주</a>
+</nav>
+<div id="live" role="status" aria-live="polite"></div>
+
+<dialog id="bk" aria-labelledby="bkTitle">
+  <h3 id="bkTitle">진도와 내 곡 백업</h3>
+  <p class="note">포도알과 배운 강의, 설정, 저장한 곡을 한 파일(.json)로 내보내고, 다른 기기나 되돌릴 때 다시 가져올 수 있어요.</p>
+  <p class="note mt" id="bkSum"></p>
+  <div class="row mt"><button type="button" class="btn main" id="bkOut">내보내기</button><button type="button" class="btn" id="bkIn">가져오기</button><button type="button" class="btn" id="bkClose">닫기</button></div>
+  <input type="file" id="bkFile" accept=".json,application/json" hidden>
+  <p class="note mt" id="bkConf" hidden></p>
+  <div class="row mt" id="bkBtns" hidden><button type="button" class="btn main" id="bkOk">덮어쓰기</button><button type="button" class="btn" id="bkNo">취소</button></div>
+  <p class="fb mt" id="bkMsg" role="status"></p>
+</dialog>
+
+<script src="theory.js"></script>
+<script src="audio.js"></script>
+<script src="write.js"></script>
+<script src="lessons.js"></script>
+<script src="voice.js"></script>
+<script src="teacher.js"></script>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
